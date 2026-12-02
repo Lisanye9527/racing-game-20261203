@@ -110,14 +110,14 @@ export function createRenderer(canvas) {
     glow.addColorStop(1, 'rgba(255, 157, 92, 0)');
     context.fillStyle = glow;
     context.fillRect(0, 0, FIELD.width, FIELD.height);
-    // The sun itself, low over the top straight.
+    // The sun itself, low over the top straight, clear of the minimap.
     context.fillStyle = PALETTE.sun;
     context.beginPath();
-    context.arc(1050, 92, 34, 0, Math.PI * 2);
+    context.arc(880, 78, 34, 0, Math.PI * 2);
     context.fill();
     context.fillStyle = 'rgba(255, 215, 106, 0.35)';
     context.beginPath();
-    context.arc(1050, 92, 48, 0, Math.PI * 2);
+    context.arc(880, 78, 48, 0, Math.PI * 2);
     context.fill();
 
     // Asphalt: a dark shoulder, then the road, then a lighter centre wear band.
@@ -312,7 +312,8 @@ export function createRenderer(canvas) {
     text('POSITION', FIELD.width / 2, 84, 13, PALETTE.muted, 'center', 700);
     // Top-right: minimap.
     drawMinimap(world, FIELD.width - 196, 24, 164, 66);
-    // Bottom-right: speedometer.
+    // Bottom-right: speedometer. Gauge on the left, the number on the right,
+    // the state (BOOST / OFF TRACK) in small caps across the top of the panel.
     const kmh = Math.round(Math.abs(player.speed) * 0.42);
     context.fillStyle = PALETTE.panel;
     context.strokeStyle = PALETTE.panelEdge;
@@ -320,24 +321,24 @@ export function createRenderer(canvas) {
     context.roundRect(FIELD.width - 216, FIELD.height - 108, 200, 92, 10);
     context.fill();
     context.stroke();
+    text(player.offTrack ? 'OFF TRACK' : player.boostTimer > 0 ? 'BOOST!' : 'SUNSET CIRCUIT', FIELD.width - 24, FIELD.height - 88, 12, player.offTrack ? '#e5534b' : PALETTE.muted, 'right', 700);
     // A simple gauge arc: the needle sweeps with speed.
-    const cx = FIELD.width - 172;
-    const cy = FIELD.height - 62;
+    const cx = FIELD.width - 168;
+    const cy = FIELD.height - 58;
     context.strokeStyle = 'rgba(244, 241, 230, 0.25)';
     context.lineWidth = 7;
     context.beginPath();
-    context.arc(cx, cy, 30, Math.PI * 0.85, Math.PI * 2.15);
+    context.arc(cx, cy, 28, Math.PI * 0.85, Math.PI * 2.15);
     context.stroke();
     const ratio = Math.min(Math.abs(player.speed) / CAR.maxSpeed, 1);
     context.strokeStyle = player.offTrack ? '#e5534b' : PALETTE.boost;
     context.beginPath();
-    context.arc(cx, cy, 30, Math.PI * 0.85, Math.PI * 0.85 + ratio * Math.PI * 1.3);
+    context.arc(cx, cy, 28, Math.PI * 0.85, Math.PI * 0.85 + ratio * Math.PI * 1.3);
     context.stroke();
-    text(speedLabel(kmh), cx, cy + 8, 26, PALETTE.text, 'center', 800);
-    text('km/h', cx, cy + 26, 11, PALETTE.muted, 'center', 600);
-    text(player.offTrack ? 'OFF TRACK' : player.boostTimer > 0 ? 'BOOST!' : 'SUNSET CIRCUIT', FIELD.width - 116, FIELD.height - 32, 13, player.offTrack ? '#e5534b' : PALETTE.muted, 'center', 700);
+    text(speedLabel(kmh), FIELD.width - 108, cy + 10, 30, PALETTE.text, 'left', 800);
+    text('km/h', FIELD.width - 108, cy + 30, 12, PALETTE.muted, 'left', 600);
     // Bottom-left: controls.
-    text('↑/W accelerate · ↓/S brake · ←→/AD steer · P pause · R restart · M mute', 16, FIELD.height - 18, 13, 'rgba(244,241,230,0.75)', 'left', 600);
+    text('↑/W gas · ↓/S brake · ←→ steer · P pause · R restart · M mute', 20, FIELD.height - 18, 13, 'rgba(244,241,230,0.75)', 'left', 600);
   }
 
   function drawPanel(title, lines, prompt, accent) {

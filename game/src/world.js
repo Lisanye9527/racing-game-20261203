@@ -127,6 +127,8 @@ export function createWorld(random) {
       car.boostTimer = 0;
       car.padCooldown = 0;
       car.skill = car.isPlayer ? 1 : RIVALS[car.gridSlot - 1].skill;
+      // Rivals spread across the road on their own lanes; the player takes the middle.
+      car.lateral = car.isPlayer ? 0 : [-30, 0, 30][car.gridSlot - 1];
     });
   }
 
@@ -231,7 +233,7 @@ export function createWorld(random) {
     const steer = clamp(angleDiff(want, car.angle) * 2.4, -1, 1);
     // Slow for the bend ahead: the sharper the road turns, the lower the target speed.
     const ahead = track.sampleAt(car.sample + look + 14);
-    const cornerSpeed = 560 - Math.abs(ahead.curve) * 2600;
+    const cornerSpeed = 480 - Math.abs(ahead.curve) * 2200;
     let targetSpeed = clamp(cornerSpeed, 235, CAR.maxSpeed * car.skill);
     // Rubber band: a rival far behind gets a little help, one far ahead eases off.
     const gap = playerCar.totalProgress - car.totalProgress;
@@ -251,7 +253,7 @@ export function createWorld(random) {
         const dx = b.x - a.x;
         const dy = b.y - a.y;
         const d = Math.hypot(dx, dy);
-        const min = CAR.radius * 2 - 4;
+        const min = CAR.radius * 2 + 2;
         if (d >= min || d === 0) continue;
         const push = (min - d) / 2;
         const ux = dx / d;

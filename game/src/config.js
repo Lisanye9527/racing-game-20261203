@@ -37,13 +37,13 @@ export const CAR = {
   length: 36,
   width: 19,
   radius: 15,
-  accel: 430,
+  accel: 400,
   brake: 760,
   reverseAccel: 300,
-  maxSpeed: 545,
+  maxSpeed: 470,
   maxReverse: 175,
   turnRate: 3.0,
-  offTrackMax: 195,
+  offTrackMax: 185,
   grip: 0.9,
 };
 

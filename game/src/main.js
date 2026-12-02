@@ -6,7 +6,7 @@
 // ?seed=N fixes the rivals' behaviour. ?shot=start|play|chase|end (with &seed=N)
 // stages that scene instead of running the loop, paints it twice and sets
 // window.__shotReady for a screenshot, with window.__shotInfo describing it.
-import { BEST_KEY, LAPS, STEP } from './config.js';
+import { BEST_KEY, CAR, LAPS, STEP } from './config.js';
 import { createRandom } from './random.js';
 import { createWorld, EVENT_BOOST, EVENT_CRASH, EVENT_FINISH, EVENT_LAP } from './world.js';
 import { ACTION_CONFIRM, ACTION_MUTE, ACTION_PAUSE, ACTION_RESTART, createInput } from './input.js';
@@ -162,7 +162,7 @@ function runGame() {
     if (events & EVENT_BOOST) sound.boost();
     if (events & EVENT_FINISH) endRace();
     const player = world.player();
-    if (screen === SCREEN_PLAY) sound.engine(Math.abs(player.speed) / 545, !player.offTrack);
+    if (screen === SCREEN_PLAY) sound.engine(Math.abs(player.speed) / CAR.maxSpeed, !player.offTrack);
   }
 
   function frame(now) {
@@ -204,11 +204,19 @@ function runGame() {
         crossings: player.crossings,
         progress: player.progress,
         speed: player.speed,
+        x: player.x,
+        y: player.y,
+        angle: player.angle,
+        sample: player.sample,
         raceTime: world.state.raceTime,
         position: world.positionOf(player),
         finished: world.state.finished,
         lapTimes: world.state.lapTimes.slice(),
       };
+    },
+    /** A point ahead on the centreline, for steering tests: {x, y, angle}. */
+    trackPoint(index, ahead) {
+      return world.track.pointAhead(index, ahead, 0);
     },
   };
 

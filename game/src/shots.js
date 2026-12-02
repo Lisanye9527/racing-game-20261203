@@ -32,8 +32,8 @@ function autopilot(world) {
   const want = Math.atan2(target.y - player.y, target.x - player.x);
   const steer = clamp(angleDiff(want, player.angle) * 2.6, -1, 1);
   const ahead = track.sampleAt(player.sample + look + 16);
-  const cornerSpeed = 560 - Math.abs(ahead.curve) * 2400;
-  const targetSpeed = clamp(cornerSpeed, 250, 545);
+  const cornerSpeed = 480 - Math.abs(ahead.curve) * 2200;
+  const targetSpeed = clamp(cornerSpeed, 240, 470);
   if (player.speed < targetSpeed) return { throttle: 1, brake: 0, steer };
   if (player.speed > targetSpeed + 30) return { throttle: 0, brake: 0.7, steer };
   return { throttle: 0.4, brake: 0, steer };
